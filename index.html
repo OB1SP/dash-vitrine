@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablette Chambre - Hôtel</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card header">
+        <div class="header-left">
+            <img src="logo.png" class="logo">
+            <h2>Suite 122</h2>
+        </div>
+        <div class="status">● Occupée</div>
+        <div>🌡️ <span id="tempDisplay">21</span>°C</div>
+    </div>
+
+    <div class="card">
+        <h3>Réservation</h3>
+        <div class="grid">
+            <div class="badge">Client : John Doe</div>
+            <div class="badge">Chambre : 122</div>
+            <div class="badge">Arrivée : 08 Avr 2026</div>
+            <div class="badge">Départ : 10 Avr 2026</div>
+        </div>
+        <div class="controls">
+            <button class="btn" onclick="extendStay()">➕ Prolonger</button>
+            <button class="btn" onclick="checkout()">🚪 Départ</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Contact</h3>
+        <div class="grid grid-2">
+            <button class="btn" onclick="contactService('Réception')">📞 Réception</button>
+            <button class="btn" onclick="contactService('Service en chambre')">🍽️ Room Service</button>
+            <button class="btn" onclick="contactService('Ménage')">🧹 Ménage</button>
+            <button class="btn" onclick="contactService('Conciergerie')">🛎️ Concierge</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Modes rapides</h3>
+        <div class="grid grid-4">
+            <button class="btn">🏠 Accueil</button>
+            <button class="btn">🌙 Nuit</button>
+            <button class="btn">🚪 Absence</button>
+            <button class="btn">⚡ Éco</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Éclairage</h3>
+        <input type="range" min="0" max="100" value="60" class="slider" id="lightSlider">
+        <p>Luminosité : <span id="lightValue">60</span>%</p>
+        <div id="lightToggle" class="toggle active" onclick="toggleLight()">ON</div>
+    </div>
+
+    <div class="card">
+        <h3>Climatisation</h3>
+        <div class="controls">
+            <button class="btn" onclick="changeTemp(-1)">-</button>
+            <span id="tempValue">21°C</span>
+            <button class="btn" onclick="changeTemp(1)">+</button>
+        </div>
+        <div class="controls">
+            <button class="btn active" onclick="setMode(this)">Auto</button>
+            <button class="btn" onclick="setMode(this)">Froid</button>
+            <button class="btn" onclick="setMode(this)">Chaud</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Stores</h3>
+        <input type="range" min="0" max="100" value="50" class="slider">
+        <div class="controls">
+            <button class="btn">Ouvrir</button>
+            <button class="btn">Fermer</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>État de la chambre</h3>
+        <div class="grid grid-4">
+            <div class="badge">Présence : Oui</div>
+            <div class="badge">Fenêtre : Fermée</div>
+            <div class="badge">Minibar : OK</div>
+            <div class="badge">Batterie : Normale</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Alertes</h3>
+        <p id="alerts" style="color:#4ade80;">Aucune alerte</p>
+    </div>
+
+    <div class="card">
+        <h3>Maintenance</h3>
+        <div class="alert">💡 Ampoule défectueuse</div>
+        <div class="alert">🔋 Batterie capteur faible</div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
